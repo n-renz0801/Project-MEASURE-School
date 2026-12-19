@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project MEASURE · School Edition</title>
+<meta name="description" content="Download Project MEASURE School Edition and read the release notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0033a0;--ink:#0a1230;--gold:#fcd116;--bg:#f5f6fb;--card:#fff;--mute:#6a7594;--line:rgba(10,18,48,.07);--tint:#eaeffb;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01","tnum";letter-spacing:-.011em}
+.wrap{max-width:640px;margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;letter-spacing:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:12px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(245,246,251,.74);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.s{border-color:var(--line)}
+.nb{display:flex;align-items:center;height:68px}
+.logos{display:flex;align-items:center;gap:12px}
+.logos img{width:38px;height:38px;object-fit:contain}
+.hero{padding:72px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ico{width:96px;height:96px;border-radius:26px;background:linear-gradient(150deg,#2060e0,#001a66);display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px;letter-spacing:-.03em;box-shadow:0 20px 40px -8px rgba(0,51,160,.4),inset 0 1px 0 rgba(255,255,255,.28);position:relative;margin-bottom:32px}
+.ico::after{content:"";position:absolute;right:13px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+h1{margin:0;font-size:clamp(40px,10vw,60px);line-height:1.03;letter-spacing:-.045em;font-weight:700}
+.tag{margin:12px 0 0;font-size:21px;font-weight:500;color:var(--mute);letter-spacing:-.02em}
+.cta{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 36px;border-radius:18px;background:var(--navy);color:#fff;font-weight:600;font-size:18px;letter-spacing:-.015em;text-decoration:none;box-shadow:0 14px 28px -6px rgba(0,51,160,.45);transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 34px -8px rgba(0,51,160,.5)}
+.btn:active{transform:scale(.97)}
+.cap{font-size:14px;font-weight:500;color:var(--mute)}
+h2{margin:112px 0 24px;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.035em}
+.rel{background:var(--card);border-radius:24px;box-shadow:0 1px 2px rgba(10,18,48,.04),0 12px 32px -12px rgba(10,18,48,.1);margin-bottom:16px}
+.rb{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:22px 24px;border-radius:24px}
+.rb b{font-size:21px;font-weight:700;letter-spacing:-.03em}
+.pill{background:var(--gold);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:0;padding:3px 10px;border-radius:999px}
+.rb .d{margin-left:auto;font-size:15px;font-weight:500;color:var(--mute)}
+.rb svg{flex:none;color:var(--ink);transition:transform .45s var(--ease)}
+.rb[aria-expanded=true] svg{transform:rotate(180deg)}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.pn.o{grid-template-rows:1fr}
+.pn>div{overflow:hidden}
+.in{padding:4px 24px 24px;opacity:0;transition:opacity .4s .05s}
+.o .in{opacity:1}
+.g{padding-top:18px}
+.gh{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.gh em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--navy);margin:0 5px}
+.improved .dot{background:var(--gold)}.fixed .dot{background:#9aa6c3}
+.g ul{margin:2px 0 0 9px;padding:0;list-style:none}
+.g li{position:relative;padding:7px 0 7px 32px;font-size:16px;line-height:1.5;color:#2a3354}
+.g li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid #cdd5ea}
+.g li::after{content:"";position:absolute;left:0;top:19px;width:22px;border-top:1.5px solid #cdd5ea}
+.g li:last-child::before{bottom:auto;height:20px;width:22px;border-bottom:1.5px solid #cdd5ea;border-bottom-left-radius:8px}
+.g li:last-child::after{display:none}
+.sp{height:120px}
+.rise{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rise.v{opacity:1;transform:none}
+@media(max-width:520px){.hero{padding-top:56px}h2{margin-top:88px}.logos{gap:8px}.logos img{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap nb"><div class="logos">
+<img src="images/deped.png" alt="DepEd Logo" onerror="this.style.display='none'">
+<img src="images/antipolo_division.png" alt="City Schools Division Office of Antipolo Logo" onerror="this.style.display='none'">
+<img src="images/i_love_sgod.png" alt="I Love SGOD Logo" onerror="this.style.display='none'">
+</div></div></header>
+<div class="wrap"><main id="app"></main><div class="sp"></div></div>
+
+<script>
+/* ------------------------------------------------------------------
+   HOW TO ADD A RELEASE
+   Put the new release at the TOP of "releases". The older ones become
+   release notes automatically. Change types: "new", "improved", "fixed".
+   For another project, change only the PROJECT block below.
+------------------------------------------------------------------- */
+const R = "https://github.com/n-renz0801/Project-MEASURE-School/releases/download/";
+const PROJECT = {
+  name: "Project MEASURE",
+  tag: "School Edition",
+  mark: "M",
+  releases: [
+    { version: "1.5.0", date: "2026-12-19", url: R + "v1.5.0/Project-MEASURE-School.exe", changes: [
+      ["new", "Signatory dates are now linked by role: set the Ratee, Rater or Approving Authority date once and it updates on every page."],
+      ["new", "Each objective card in RPMS I now shows its average and weighted score."],
+      ["improved", "OPCRF is now RPMS (Results-based Performance Management System) on Home, navigation and page titles."],
+      ["improved", "RPMS III scores are now shown to 3 decimal places."],
+      ["fixed", "Timeline and Actual accomplishments inputs in RPMS I no longer display typed text in all caps."]]},
+    { version: "1.4.0", date: "2026-11-15", url: R + "v1.4.0/Project-MEASURE-School.exe", changes: [
+      ["new", "Dashboard: a new page with dedicated EOPCRF 1, EOPCRF 2, SBM and AIP sections, reachable from Home and the navbar"],
+      ["new", "Dashboard: EOPCRF 1 has its own color and animated part switching, and EOPCRF 2 shows a ranked competency list with animated dots"],
+      ["new", "Dashboard: SBM shows a tile plot of indicators per degree, with degree-first labels in the radar and rows"],
+      ["new", "Dashboard: AIP shows donut charts, with matching Programs and Budget cards"],
+      ["new", "Dashboard: sections and ranked rows now expand with animation"],
+      ["new", "EOPCRF 1: added an inline MOV link and edit and delete shortcuts for objectives"],
+      ["new", "AIP: added a gain/gap choice to the program/project form"],
+      ["improved", "Home: redesigned with colored cards and a dashboard band, plus completion progress on the OPCRF, SBM and AIP cards"],
+      ["improved", "All pages: refreshed UI across Home, EOPCRF 1–4, SBM and AIP, with the navigation and progress bar"],
+      ["fixed", "EOPCRF 4: a saved pick that drops out of the top 3 no longer counts as filled and must be re-selected"],
+      ["fixed", "Upgrades: databases from earlier versions now update automatically on startup, so the app opens normally after updating"]]},
+    { version: "1.3.0", date: "2026-11-09", url: R + "v1.3.0/project_measure.exe", changes: [
+      ["new", "New SBM and AIP pages"],
+      ["improved", "OPCRF I: added “School” to the Strand / Bureau / Center / Service / Region / Division / School options"],
+      ["fixed", "OPCRF I: long MOV links no longer hide the Edit and Delete buttons"]]}
+  ]
+};
+
+const LABEL = { new: "New", improved: "Improved", fixed: "Fixed" }, ORDER = ["new", "improved", "fixed"];
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const WIN = `<svg width="20" height="20" viewBox="0 0 88 88" fill="currentColor" aria-hidden="true"><path d="M0 12.4 35.7 7.6v34.2H0zM40 7l48-7v41.8H40zM0 46h35.7v34.3L0 75.5zM40 46h48v42l-48-6.8z"/></svg>`;
+const CHEV = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+const groups = c => ORDER.map(t => [t, c.filter(x => x[0] === t)]).filter(g => g[1].length)
+  .map(([t, a]) => `<div class="g ${t}"><div class="gh"><i class="dot"></i>${LABEL[t]}<em>${a.length}</em></div><ul>${a.map(x => `<li>${x[1]}</li>`).join("")}</ul></div>`).join("");
+
+const p = PROJECT, latest = p.releases[0];
+document.title = `${p.name} · ${p.tag}`;
+document.getElementById("app").innerHTML = `
+<section class="hero"><div class="ico rise v">${p.mark}</div>
+<h1 class="rise v" style="--d:.08s">${p.name}</h1><p class="tag rise v" style="--d:.14s">${p.tag}</p>
+<div class="cta rise v" style="--d:.22s"><a class="btn" href="${latest.url}" download>${WIN}Download</a><span class="cap">Version ${latest.version}</span></div></section>
+<h2 class="rise">Release Notes</h2>
+${p.releases.map((o, i) => `<div class="rel rise" style="--d:${i * .07}s"><button class="rb" aria-expanded="${i === 0}" aria-controls="p${i}"><b>v${o.version}</b>${i === 0 ? '<span class="pill">Latest</span>' : ""}<span class="d">${fmt(o.date)}</span>${CHEV}</button><div class="pn${i === 0 ? " o" : ""}" id="p${i}"><div><div class="in">${groups(o.changes)}</div></div></div></div>`).join("")}`;
+
+document.querySelectorAll(".rb").forEach(b => b.onclick = () => {
+  const open = b.getAttribute("aria-expanded") === "true";
+  b.setAttribute("aria-expanded", !open);
+  b.nextElementSibling.classList.toggle("o", !open);
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("v"); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll(".rise:not(.v)").forEach(el => io.observe(el));
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("s", scrollY > 8), { passive: true });
+</script>
+</body>
+</html>
