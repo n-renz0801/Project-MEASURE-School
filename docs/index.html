@@ -7,31 +7,32 @@
 <meta name="description" content="Download Project MEASURE School Edition and read the release notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0033a0;--ink:#0a1230;--gold:#fcd116;--bg:#f5f6fb;--card:#fff;--mute:#6a7594;--line:rgba(10,18,48,.07);--tint:#eaeffb;--ease:cubic-bezier(.22,.8,.24,1)}
+:root{--fh:Manrope,Inter,system-ui,sans-serif;--navy:#0033a0;--ink:#0a1230;--gold:#fcd116;--bg:#f5f6fb;--card:#fff;--mute:#6a7594;--line:rgba(10,18,48,.07);--tint:#eaeffb;--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01","tnum";letter-spacing:-.011em}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01","tnum";letter-spacing:-.011em}
 .wrap{max-width:640px;margin:0 auto;padding:0 24px}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;letter-spacing:inherit}
 :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:12px}
-.nav{position:sticky;top:0;z-index:20;background:rgba(245,246,251,.74);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.s{border-color:var(--line)}
-.nb{display:flex;align-items:center;height:68px}
-.logos{display:flex;align-items:center;gap:12px}
-.logos img{width:38px;height:38px;object-fit:contain}
-.hero{padding:72px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
-.ico{width:96px;height:96px;border-radius:26px;background:linear-gradient(150deg,#2060e0,#001a66);display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px;letter-spacing:-.03em;box-shadow:0 20px 40px -8px rgba(0,51,160,.4),inset 0 1px 0 rgba(255,255,255,.28);position:relative;margin-bottom:32px}
+.nav{display:flex;justify-content:center;padding:30px 24px 0;animation:down .9s var(--ease) both}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{width:34px;height:34px;object-fit:contain}
+.sep{width:1px;height:22px;background:var(--line)}
+.plogo{width:112px;height:112px;object-fit:contain;margin-bottom:28px;filter:drop-shadow(0 18px 24px rgba(0,51,160,.22))}
+@keyframes down{from{opacity:0;transform:translateY(-12px)}}
+.hero{padding:64px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ico{width:96px;height:96px;border-radius:26px;background:linear-gradient(150deg,#2060e0,#001a66);display:grid;place-items:center;color:#fff;font:800 30px var(--fh);letter-spacing:-.03em;box-shadow:0 20px 40px -8px rgba(0,51,160,.4),inset 0 1px 0 rgba(255,255,255,.28);position:relative;margin-bottom:32px}
 .ico::after{content:"";position:absolute;right:13px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
-h1{margin:0;font-size:clamp(40px,10vw,60px);line-height:1.03;letter-spacing:-.045em;font-weight:700}
+h1{margin:0;font:800 clamp(40px,10vw,60px)/1.03 var(--fh);letter-spacing:-.045em}
 .tag{margin:12px 0 0;font-size:21px;font-weight:500;color:var(--mute);letter-spacing:-.02em}
 .cta{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 36px;border-radius:18px;background:var(--navy);color:#fff;font-weight:600;font-size:18px;letter-spacing:-.015em;text-decoration:none;box-shadow:0 14px 28px -6px rgba(0,51,160,.45);transition:transform .3s var(--ease),box-shadow .3s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 20px 34px -8px rgba(0,51,160,.5)}
 .btn:active{transform:scale(.97)}
 .cap{font-size:14px;font-weight:500;color:var(--mute)}
-h2{margin:112px 0 24px;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.035em}
+h2{margin:112px 0 24px;font:800 30px/1.1 var(--fh);letter-spacing:-.035em}
 .rel{background:var(--card);border-radius:24px;box-shadow:0 1px 2px rgba(10,18,48,.04),0 12px 32px -12px rgba(10,18,48,.1);margin-bottom:16px}
 .rb{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:22px 24px;border-radius:24px}
 .rb b{font-size:21px;font-weight:700;letter-spacing:-.03em}
@@ -58,16 +59,18 @@ h2{margin:112px 0 24px;font-size:30px;line-height:1.1;font-weight:700;letter-spa
 .sp{height:120px}
 .rise{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
 .rise.v{opacity:1;transform:none}
-@media(max-width:520px){.hero{padding-top:56px}h2{margin-top:88px}.logos{gap:8px}.logos img{width:32px;height:32px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.rise{opacity:1;transform:none}}
+@media(max-width:520px){.hero{padding-top:48px}h2{margin-top:88px}.logos{gap:14px}.logos img{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap nb"><div class="logos">
+<header class="nav"><div class="logos">
 <img src="images/deped.png" alt="DepEd Logo" onerror="this.style.display='none'">
+<i class="sep"></i>
 <img src="images/antipolo_division.png" alt="City Schools Division Office of Antipolo Logo" onerror="this.style.display='none'">
+<i class="sep"></i>
 <img src="images/i_love_sgod.png" alt="I Love SGOD Logo" onerror="this.style.display='none'">
-</div></div></header>
+</div></header>
 <div class="wrap"><main id="app"></main><div class="sp"></div></div>
 
 <script>
@@ -82,6 +85,7 @@ const PROJECT = {
   name: "Project MEASURE",
   tag: "School Edition",
   mark: "M",
+  logo: "images/project_measure.png",
   releases: [
     { version: "1.5.0", date: "2026-12-19", url: R + "v1.5.0/Project-MEASURE-School.exe", changes: [
       ["new", "Signatory dates are now linked by role: set the Ratee, Rater or Approving Authority date once and it updates on every page."],
@@ -115,10 +119,11 @@ const CHEV = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 const groups = c => ORDER.map(t => [t, c.filter(x => x[0] === t)]).filter(g => g[1].length)
   .map(([t, a]) => `<div class="g ${t}"><div class="gh"><i class="dot"></i>${LABEL[t]}<em>${a.length}</em></div><ul>${a.map(x => `<li>${x[1]}</li>`).join("")}</ul></div>`).join("");
 
+const tile = () => { const d = document.createElement("div"); d.className = "ico"; d.textContent = PROJECT.mark; return d; };
 const p = PROJECT, latest = p.releases[0];
 document.title = `${p.name} · ${p.tag}`;
 document.getElementById("app").innerHTML = `
-<section class="hero"><div class="ico rise v">${p.mark}</div>
+<section class="hero">${p.logo ? `<img class="plogo rise v" src="${p.logo}" alt="${p.name} logo" onerror="this.replaceWith(tile())">` : `<div class="ico rise v">${p.mark}</div>`}
 <h1 class="rise v" style="--d:.08s">${p.name}</h1><p class="tag rise v" style="--d:.14s">${p.tag}</p>
 <div class="cta rise v" style="--d:.22s"><a class="btn" href="${latest.url}" download>${WIN}Download</a><span class="cap">Version ${latest.version}</span></div></section>
 <h2 class="rise">Release Notes</h2>
@@ -131,8 +136,6 @@ document.querySelectorAll(".rb").forEach(b => b.onclick = () => {
 });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("v"); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll(".rise:not(.v)").forEach(el => io.observe(el));
-const nav = document.getElementById("nav");
-addEventListener("scroll", () => nav.classList.toggle("s", scrollY > 8), { passive: true });
 </script>
 </body>
 </html>
