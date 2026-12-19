@@ -602,7 +602,7 @@
     <section class="eopcrf1-card eopcrf1-card--${mod}">
       <div class="eopcrf1-card-head">
         <h4>${title}</h4>
-        <span class="eopcrf1-card-status">${status}</span>
+        ${status ? `<span class="eopcrf1-card-status">${status}</span>` : ""}
       </div>
       <div class="eopcrf1-card-body">${body}</div>${footer}
     </section>`;
@@ -759,6 +759,20 @@
     return `<div class="eopcrf1-mov">${label}${tile}${actions}</div>`;
   }
 
+  // Rating summary: Average / Weight / Weighted score bar, shown as the
+  // footer of the Rate performance card.
+  function renderScoreBar(obj) {
+    const avg = computeAverage(obj);
+    const score = computeScore(obj);
+    const cell = (label, value, mod) =>
+      `<div class="eopcrf1-sb-cell${mod ? " " + mod : ""}"><span class="eopcrf1-sb-label">${label}</span><span class="eopcrf1-sb-value${value === null ? " is-empty" : ""}">${value === null ? "\u2014" : value}</span></div>`;
+    return `<div class="eopcrf1-scorebar" role="group" aria-label="Objective score">
+      ${cell("Average", avg === null ? null : fmt3(avg))}
+      ${cell("Weight", hasVal(obj.weight) ? fmtWeight(obj.weight) : null)}
+      ${cell("Weighted score", score === null ? null : fmt3(score), "is-score")}
+    </div>`;
+  }
+
   // Objective body: context strip, then Plan, Rate and Evidence cards.
   function renderObjectiveBody(kra, obj) {
     const locked = !!kra.locked;
@@ -797,8 +811,9 @@
     const rate = card(
       "rate",
       "Rate performance",
-      rateStatus,
+      "",
       INDICATOR_CATEGORIES.map((c) => renderCategory(obj, c, locked)).join(""),
+      renderScoreBar(obj),
     );
 
     const proof = card(
