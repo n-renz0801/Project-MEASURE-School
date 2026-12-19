@@ -63,16 +63,16 @@ endmacro %} {% macro meter(pct, name) %}
           <i class="ti ti-clipboard-check hm-card__icon" aria-hidden="true"></i>
           <span class="hm-pill">{{ status(p) }}</span>
         </div>
-        <h3 class="hm-card__title">OPCRF</h3>
+        <h3 class="hm-card__title">RPMS</h3>
       </div>
       <div class="hm-card__body">
         <p class="hm-card__label">
-          Office Performance Commitment and Review Form
+          Results-based Performance Management System
         </p>
-        {{ meter(p, 'OPCRF') }}
+        {{ meter(p, 'RPMS') }}
       </div>
       <div class="hm-card__foot">
-        <div class="hm-parts" role="group" aria-label="OPCRF parts">
+        <div class="hm-parts" role="group" aria-label="RPMS parts">
           {% for tab in tabs %}
           <a
             href="{{ url_for('view_tab', tab_id=tab.id) }}"

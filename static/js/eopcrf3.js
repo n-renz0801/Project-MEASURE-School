@@ -70,11 +70,10 @@
   }
 
   // ================= Helpers =================
-  // Four decimals so Part I and Part II scores (Part II's are avg x 0.025)
-  // add up to the Overall Score exactly as displayed.
+  // Scores are shown to 3 decimals, like the OPCRF sheet and the Part I table.
   function fmtScore(n) {
     if (n === null || n === undefined || isNaN(n)) return "—";
-    return Number(n).toFixed(4);
+    return Number(n).toFixed(3);
   }
 
   function average(values) {
@@ -186,7 +185,7 @@
     // Pin: position of the score on the 1-5 scale.
     const pct = ((Math.min(5, Math.max(1, overall)) - 1) / 4) * 100;
     pinEl.style.left = pct + "%";
-    pinValueEl.textContent = overall.toFixed(2);
+    pinValueEl.textContent = overall.toFixed(3);
     pinEl.hidden = false;
   }
 
@@ -227,7 +226,7 @@
   };
 
   const pNum = (n) =>
-    n === null || n === undefined || isNaN(n) ? "" : Number(n).toFixed(4);
+    n === null || n === undefined || isNaN(n) ? "" : Number(n).toFixed(3);
 
   const pDate = (iso) => {
     if (!iso) return "";

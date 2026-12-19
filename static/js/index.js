@@ -365,68 +365,86 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (activeTabId && signatoryDateEls.length) {
+    var STORE_KEY = "signatoryDate";
+    var endpointFor = function (role) {
+      return "/api/signatory-date/" + activeTabId + "/" + role;
+    };
+    var roles = [];
+    signatoryDateEls.forEach(function (wrap) {
+      var r = wrap.dataset.signatoryRole;
+      if (r && roles.indexOf(r) === -1) roles.push(r);
+    });
+
+    // Updates every date control of this role on the page.
+    function applyDate(role, isoDate) {
+      signatoryDateEls.forEach(function (wrap) {
+        if (wrap.dataset.signatoryRole !== role) return;
+        var btn = wrap.querySelector(".report-signatory-date-btn");
+        var text = wrap.querySelector(".report-signatory-date-text");
+        var input = wrap.querySelector(".report-signatory-date-input");
+        if (!btn || !text || !input) return;
+        input.value = isoDate || "";
+        text.textContent = isoDate ? formatSignatoryDate(isoDate) : "Set date";
+        btn.classList.toggle("has-date", !!isoDate);
+      });
+    }
+
+    function loadDates() {
+      roles.forEach(function (role) {
+        fetch(endpointFor(role))
+          .then(function (res) { return res.json(); })
+          .then(function (data) { applyDate(role, data.date || null); })
+          .catch(function () {});
+      });
+    }
+
+    loadDates();
+
     signatoryDateEls.forEach(function (wrap) {
       var role = wrap.dataset.signatoryRole;
       var btn = wrap.querySelector(".report-signatory-date-btn");
-      var text = wrap.querySelector(".report-signatory-date-text");
       var input = wrap.querySelector(".report-signatory-date-input");
-      if (!role || !btn || !text || !input) return;
+      if (!role || !btn || !input) return;
 
-      var endpoint = "/api/signatory-date/" + activeTabId + "/" + role;
-
-      function applyDate(isoDate) {
-        if (isoDate) {
-          input.value = isoDate;
-          text.textContent = formatSignatoryDate(isoDate);
-          btn.classList.add("has-date");
-        } else {
-          input.value = "";
-          text.textContent = "Set date";
-          btn.classList.remove("has-date");
-        }
-      }
-
-      // Load whatever's already saved for this tab/role.
-      fetch(endpoint)
-        .then(function (res) {
-          return res.json();
-        })
-        .then(function (data) {
-          applyDate(data.date || null);
-        })
-        .catch(function () {
-          /* leave it at "Set date" on failure */
-        });
-
-      // Clicking the visible button opens the real input's native
-      // calendar pop-up. showPicker() (Chrome/Edge) is preferred since it
-      // works reliably on a non-visible input; older/other browsers fall
-      // back to focusing + clicking the input directly.
       btn.addEventListener("click", function () {
         if (typeof input.showPicker === "function") {
-          try {
-            input.showPicker();
-            return;
-          } catch (err) {
-            /* fall through to the focus/click fallback below */
-          }
+          try { input.showPicker(); return; } catch (err) {}
         }
         input.focus();
         input.click();
       });
 
-      // Saves as soon as a date is picked -- no separate Save step.
       input.addEventListener("change", function () {
         var isoDate = input.value || null;
-        applyDate(isoDate);
-        fetch(endpoint, {
+        applyDate(role, isoDate);
+        fetch(endpointFor(role), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ date: isoDate }),
-        }).catch(() => {
-          /* Best-effort, same convention as the preparer autosave above. */
-        });
+        }).catch(function () {});
+        // Tell every other open tab/window right away.
+        try {
+          localStorage.setItem(
+            STORE_KEY,
+            JSON.stringify({ role: role, date: isoDate, t: Date.now() }),
+          );
+        } catch (err) {}
       });
+    });
+
+    // Another tab changed a date: update the same category here, live.
+    window.addEventListener("storage", function (e) {
+      if (e.key !== STORE_KEY || !e.newValue) return;
+      try {
+        var p = JSON.parse(e.newValue);
+        if (p && p.role) applyDate(p.role, p.date || null);
+      } catch (err) {}
+    });
+
+    // Safety net: re-sync when returning to this tab or via back/forward.
+    window.addEventListener("focus", loadDates);
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) loadDates();
     });
   }
 });

@@ -234,10 +234,10 @@ def init_db_command():
 # (EOPCRF1, EOPCRF2, EOPCRF3, EOPCRF4) and this list will not grow.
 # ---------------------------------------------------------------------------
 TABS = [
-    {"id": "eopcrf1", "short": "OPCRF I", "part": "Part I", "name": "OPCRF Part I", "desc": "Individual Performance Commitment and Review Form (IPCRF)"},
-    {"id": "eopcrf2", "short": "OPCRF II", "part": "Part II", "name": "OPCRF Part II", "desc": "Leadership and Core Behavioral Competencies"},
-    {"id": "eopcrf3", "short": "OPCRF III", "part": "Part III", "name": "OPCRF Part III", "desc": "Summary of Ratings"},
-    {"id": "eopcrf4", "short": "OPCRF IV", "part": "Part IV", "name": "OPCRF Part IV", "desc": "Improvement and Development Plans"},
+    {"id": "eopcrf1", "short": "RPMS I", "part": "Part I", "name": "RPMS Part I", "desc": "Individual Performance Commitment and Review Form (IPCRF)"},
+    {"id": "eopcrf2", "short": "RPMS II", "part": "Part II", "name": "RPMS Part II", "desc": "Leadership and Core Behavioral Competencies"},
+    {"id": "eopcrf3", "short": "RPMS III", "part": "Part III", "name": "RPMS Part III", "desc": "Summary of Ratings"},
+    {"id": "eopcrf4", "short": "RPMS IV", "part": "Part IV", "name": "RPMS Part IV", "desc": "Improvement and Development Plans"},
 ]
 
 # The SBM Self-Assessment Checklist is a standalone page (no sub-parts), so it
@@ -334,13 +334,28 @@ SIGNATORY_ROLES = {"prepared_by", "checked_by", "approving_authority"}
 
 
 def _get_signatory_date(tab_id, role):
-    """Single row per (tab_id, role) holding the calendar-picked date shown
-    under that signatory's position in the report-signatory footer (see
-    ReportSignatoryDate in models.py). Created lazily with a blank date on
-    first access, same convention as _get_preparer() above."""
-    row = ReportSignatoryDate.query.filter_by(tab_id=tab_id, role=role).first()
+    """One shared date per signatory category (role), used by every page:
+    all Ratee (prepared_by) dates are linked, all Rater (checked_by) dates
+    are linked, all Approving Authority dates are linked. tab_id is still
+    validated by the routes but ignored here."""
+    row = ReportSignatoryDate.query.filter_by(tab_id="all", role=role).first()
     if row is None:
-        row = ReportSignatoryDate(tab_id=tab_id, role=role, date=None)
+        # Seed from the earlier single shared date if there is one, else from
+        # the most recently set per-page date of this role.
+        src = ReportSignatoryDate.query.filter_by(tab_id="all", role="date").first()
+        if src is None or src.date is None:
+            src = (
+                ReportSignatoryDate.query.filter(
+                    ReportSignatoryDate.role == role,
+                    ReportSignatoryDate.tab_id != "all",
+                    ReportSignatoryDate.date.isnot(None),
+                )
+                .order_by(ReportSignatoryDate.updated_at.desc())
+                .first()
+            )
+        row = ReportSignatoryDate(
+            tab_id="all", role=role, date=src.date if src else None
+        )
         db.session.add(row)
         db.session.commit()
     return row
