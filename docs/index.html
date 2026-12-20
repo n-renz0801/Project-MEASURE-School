@@ -52,8 +52,6 @@ h1{margin:0;font:900 clamp(36px,min(5.6vw,9vh),78px)/.95 var(--fh);letter-spacin
 .cap{display:flex;align-items:center;height:clamp(30px,5vh,42px);padding-left:22px;border-left:1.5px solid #b4c0df;font-size:clamp(15px,2.4vh,20px);font-weight:400;color:#56627f}
 /* glass panel */
 .panel{display:flex;flex-direction:column;min-height:0;max-height:min(100%,66vh);background:linear-gradient(160deg,rgba(255,255,255,.58),rgba(255,255,255,.34));backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),0 30px 60px -24px rgba(0,26,102,.28),0 2px 6px rgba(0,26,102,.05);padding:10px 14px 14px}
-.ph{flex:none;display:flex;align-items:center;justify-content:space-between;color:var(--ink);width:calc(100% + 28px);margin:-10px -14px 0;padding:28px 28px 20px;text-align:left;border-radius:32px;transition:background .3s}
-.ph:hover{background:rgba(255,255,255,.28)}
 .ph h2{margin:0;font:900 28px/1.1 var(--fh);letter-spacing:-.035em}
 .chev{flex:none;transition:transform .45s var(--ease)}
 [aria-expanded=false]>.chev,[aria-expanded=false] .chev{transform:rotate(180deg)}
@@ -89,6 +87,57 @@ h1{margin:0;font:900 clamp(36px,min(5.6vw,9vh),78px)/.95 var(--fh);letter-spacin
 .g li::after{content:"";position:absolute;left:0;top:18px;width:20px;border-top:1.5px solid #c9d3ea}
 .g li:last-child::before{bottom:auto;height:19px;width:20px;border-bottom:1.5px solid #c9d3ea;border-bottom-left-radius:8px}
 .g li:last-child::after{display:none}
+
+/* ---- Feedback ---- */
+.ph{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 6px 12px}
+.ph h2{display:none}
+.panel{height:min(100%,66vh)}.panel:has(.pb.c){height:auto}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:rgba(10,18,48,.07)}
+.seg button{height:36px;padding:0 17px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;font:800 15px var(--fh);letter-spacing:-.02em;color:var(--mute);transition:background .3s var(--ease),color .3s,box-shadow .3s}
+.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(10,18,48,.12),0 0 0 .5px rgba(10,18,48,.06)}
+.cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--gold);color:var(--ink);font:900 11.5px/20px Inter;text-align:center}.cnt:empty{display:none}
+.tg{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .3s}.tg:hover{background:rgba(255,255,255,.55)}
+.view{flex:1 1 auto;min-height:0;position:relative;display:flex;flex-direction:column}.view[hidden]{display:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.cmp{flex:none;position:relative;margin:2px 2px 12px;padding:14px 16px 12px;border-radius:22px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(10,18,48,.04);transition:box-shadow .3s}
+.cmp:focus-within{box-shadow:0 0 0 3px rgba(0,51,160,.2)}
+.cmp textarea,.cmp input{width:100%;border:0;outline:0;background:none;color:var(--ink);font:400 16px/1.45 Inter,system-ui;letter-spacing:-.011em}
+.cmp textarea{display:block;resize:none;height:54px}
+::placeholder{color:#8f99b5}
+.cr{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(10,18,48,.08)}
+.cr input{flex:1;min-width:0;font-size:15px}.cc{font:600 12px Inter;color:var(--mute)}
+.send{height:36px;padding:0 20px;border-radius:99px;background:linear-gradient(180deg,#1148c4,#002a86);color:#fff;font:800 14.5px var(--fh);box-shadow:0 8px 16px -6px rgba(0,51,160,.5),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .25s var(--ease),opacity .25s}
+.send:disabled{opacity:.4;box-shadow:none;cursor:default}.send:not(:disabled):active{transform:scale(.95)}
+.hp{position:absolute;left:-9999px;width:1px}
+.fr{flex:none;display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.fr .seg button{height:28px;padding:0 12px;font-size:13px}.fr .seg em{font:600 12px Inter;font-style:normal;opacity:.6}
+.lk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mute);background:rgba(10,18,48,.07);transition:background .3s,color .3s}.lk[hidden]{display:none}.lk.on{background:var(--navy);color:#fff}
+.fl{padding:2px}
+.fi{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;margin-bottom:10px;border-radius:22px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 2px rgba(10,18,48,.04);animation:up .5s var(--ease) both}
+.ck{flex:none;width:28px;height:28px;margin-top:1px;border-radius:50%;border:2px solid #aebbdb;display:grid;place-items:center;color:transparent;transition:background .3s,border-color .3s,color .3s}
+.ck svg{width:16px;height:16px}button.ck:hover{border-color:var(--navy)}
+.fi.done .ck{background:var(--navy);border-color:var(--navy);color:#fff;animation:pop .4s var(--ease)}
+@keyframes pop{40%{transform:scale(1.2)}}
+.fx{flex:1;min-width:0}.fx p{margin:0;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere;transition:color .3s}
+.fi.done p{color:var(--mute);text-decoration:line-through;text-decoration-color:#b4c0df}
+.fm{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12.5px;color:var(--mute)}
+.st{margin-left:auto;padding:2px 9px;border-radius:99px;background:var(--gold);color:var(--ink);font:800 11px Inter}.fi.done .st{background:var(--tint);color:var(--navy)}
+.gl{display:flex;align-items:center;gap:8px;margin:16px 4px 8px;font:900 12.5px var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.gl:first-child{margin-top:2px}
+.gl b{font-weight:900;color:var(--navy)}.gl span{padding:1px 8px;border-radius:99px;background:rgba(10,18,48,.07);font:700 11.5px Inter;letter-spacing:0}
+.rm{flex:none;width:28px;height:28px;margin:-3px -4px -3px 0;border-radius:50%;display:grid;place-items:center;color:var(--mute);transition:background .25s,color .25s}
+.rm:hover{background:rgba(192,57,43,.12);color:#c0392b}.rm.arm{width:auto;padding:0 11px;margin-right:0;border-radius:99px;background:#c0392b;color:#fff;font:800 11px Inter}
+button.st{transition:filter .2s}button.st:hover{filter:brightness(.95)}
+.rm.pc:hover{background:rgba(0,51,160,.1);color:var(--navy)}
+textarea.ed{display:block;width:100%;height:78px;padding:10px 12px;border:0;outline:0;border-radius:14px;background:#eef2fb;color:var(--ink);font:400 15.5px/1.45 Inter,system-ui;resize:none;box-shadow:0 0 0 2px rgba(0,51,160,.18)}
+.ea{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.ea .send{height:32px;padding:0 16px;font-size:13.5px}
+.cn{height:32px;padding:0 14px;border-radius:99px;background:rgba(10,18,48,.07);font:800 13.5px var(--fh)}
+.empty{padding:36px 10px;text-align:center;color:var(--mute);font-size:15px}
+.sheet{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;border-radius:24px;background:rgba(243,246,253,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s}.sheet.o{opacity:1;pointer-events:auto}
+.sheet form{width:min(320px,100%);display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:26px;background:#fff;box-shadow:0 24px 50px -16px rgba(0,26,102,.35)}
+.sheet h3{margin:0;font:900 21px var(--fh);letter-spacing:-.03em}.sheet p{margin:0 0 4px;font-size:13.5px;color:var(--mute)}
+.sheet input{height:44px;padding:0 14px;border:0;outline:0;border-radius:14px;background:#eef2fb;font-size:16px}
+.sheet small{min-height:1.2em;color:#c0392b;font-size:13px}
+.sheet .row{display:flex;gap:8px}.sheet .row button{flex:1;height:42px;border-radius:99px;background:#eef2fb;font:800 14.5px var(--fh)}.sheet .row .send{background:linear-gradient(180deg,#1148c4,#002a86)}
 .rise{opacity:0;transform:translateY(18px);animation:up .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes up{to{opacity:1;transform:none}}
 @media(max-width:900px){
@@ -105,6 +154,7 @@ h1{margin:0;font:900 clamp(36px,min(5.6vw,9vh),78px)/.95 var(--fh);letter-spacin
  .rb{gap:6px;padding:15px 12px}.rb b{font-size:17px}.rb .d{font-size:11.5px}.badge{font-size:11px;padding:2px 8px}.rb .chev{width:18px;height:18px}
 }
 @media(max-width:380px){.cap{width:100%;justify-content:center;padding-left:0;border-left:0}}
+@media(max-width:900px){.panel{height:100%}.seg button{padding:0 13px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
@@ -121,6 +171,8 @@ h1{margin:0;font:900 clamp(36px,min(5.6vw,9vh),78px)/.95 var(--fh);letter-spacin
   <aside class="panel rise" style="--d:.25s" id="panel"></aside>
 </div>
 
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* HOW TO ADD A RELEASE: put it at the TOP of "releases".
    Change types: "new", "improved", "fixed". For another project, edit only this block. */
@@ -174,11 +226,20 @@ document.getElementById("hero").innerHTML = `
 <div class="sub">${p.tagline ? `<p class="lead rise" style="--d:.26s">${p.tagline}</p>` : ""}
 <div class="cta rise" style="--d:.32s"><a class="btn" href="${latest.url}" download>${WIN}Download</a><span class="cap">Version ${latest.version}</span></div></div>`;
 
+const CHK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const LOCK=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>`;
+const FB=`<div class="view" id="vfb" hidden>
+<form class="cmp" id="cmp" autocomplete="off"><textarea id="fmsg" maxlength="500" placeholder="What should we improve?" aria-label="Your feedback"></textarea>
+<div class="cr"><input id="fnm" maxlength="40" placeholder="Name (optional)" aria-label="Your name"><span class="cc" id="fcc">0/500</span><button class="send" id="fsend" disabled>Send</button></div><input class="hp" name="website" tabindex="-1" aria-hidden="true"></form>
+<div class="fr"><div class="seg" id="flt"><button data-f="all" aria-selected="true">All <em id="n-all"></em></button><button data-f="open" aria-selected="false">Open <em id="n-open"></em></button><button data-f="done" aria-selected="false">Done <em id="n-done"></em></button></div><button class="lk" id="lk" aria-label="Admin sign in" hidden>${LOCK}</button></div>
+<div class="scroll fl" id="fl"></div>
+<div class="sheet" id="sheet"><form id="lf"><h3>Admin</h3><p>Sign in to mark feedback as done.</p><input id="em" placeholder="Username" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><small id="le"></small><div class="row"><button type="button" id="lc">Cancel</button><button class="send">Sign in</button></div></form></div>
+<div class="sheet" id="rs"><form id="rf"><h3>Addressed in</h3><p>Type the release version that covers this feedback.</p><input id="rv" maxlength="20" placeholder="e.g. 1.6.0" autocomplete="off"><small id="re"></small><div class="row"><button type="button" id="rc">Cancel</button><button class="send">Mark as done</button></div></form></div></div>`;
 document.getElementById("panel").innerHTML = `
-<button class="ph" aria-expanded="true" aria-controls="pbody" id="ptoggle"><h2>Release Notes</h2>${CHEV}</button>
-<div class="pb" id="pbody"><div><div class="scroll">
+<div class="ph"><div class="seg" id="tabs" role="tablist"><button role="tab" data-t="n" aria-selected="true">Release Notes</button><button role="tab" data-t="f" aria-selected="false">Feedback<span class="cnt" id="fcnt"></span></button></div><button class="tg" id="ptoggle" aria-expanded="true" aria-controls="pbody" aria-label="Collapse panel">${CHEV}</button></div>
+<div class="pb" id="pbody"><div><div class="view" id="vn"><div class="scroll">
 ${p.releases.map((o, i) => `<div class="rel${i === 0 ? " lt" : ""}"><button class="rb" aria-expanded="${i === 0}" aria-controls="r${i}"><b>v${o.version}</b><span class="d">${fmt(o.date)}</span>${i === 0 ? '<span class="badge">Latest</span>' : ""}${CHEV}</button><div class="pn${i === 0 ? " o" : ""}" id="r${i}"><div><div class="in">${groups(o.changes)}</div></div></div></div>`).join("")}
-</div><div class="sbar"><i class="thumb"></i></div></div></div>`;
+</div><div class="sbar"><i class="thumb"></i></div></div>${FB}</div></div>`;
 
 const sc = document.querySelector(".scroll"), bar = document.querySelector(".sbar"), th = bar.firstElementChild;
 const update = () => {
@@ -218,6 +279,164 @@ document.querySelectorAll(".rb").forEach(b => b.onclick = () => {
   b.setAttribute("aria-expanded", !open);
   b.nextElementSibling.classList.toggle("o", !open);
 });
+
+/* ---- FEEDBACK ----
+   Paste your Supabase Project URL and anon key below. Leave empty to preview with sample data. */
+/* Admin sign-in: type the part of the admin email before the @. ADMIN_DOMAIN is the part after it. */
+const ADMIN_DOMAIN = "gmail.com";
+const toEmail = u => u.includes("@") ? u : u + "@" + ADMIN_DOMAIN;
+const SB = Object.assign({ url: "", key: "" }, window.SB_CONFIG || {}); /* keys can live here or in config.js */
+const sb = SB.url && window.supabase ? supabase.createClient(SB.url, SB.key) : null;
+const $ = id => document.getElementById(id);
+const esc = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ago = t => { const s = (Date.now() - new Date(t)) / 1e3; return s < 60 ? "Just now" : s < 3600 ? Math.floor(s / 60) + "m ago" : s < 86400 ? Math.floor(s / 3600) + "h ago" : s < 604800 ? Math.floor(s / 86400) + "d ago" : fmt(new Date(t).toISOString().slice(0, 10)); };
+const hrs = h => new Date(Date.now() - h * 36e5).toISOString();
+let items = sb ? [] : [
+  { id: 1, owner_id: "me", name: "Ma’am Reyes", message: "Please add an option to export the RPMS pages as one PDF.", done: false, created_at: hrs(3) },
+  { id: 2, name: "", message: "Dark mode would be easier on the eyes during long encoding sessions.", done: false, created_at: hrs(30) },
+  { id: 3, name: "Sir Dante", message: "The scores should auto-save when I move to the next page.", done: true, addressed_in: "1.4.0", created_at: hrs(96) }];
+let admin = !sb, flt = "all", uid = sb ? null : "me", editing = null;
+const isMine = x => !!uid && x.owner_id === uid;
+
+function render() {
+  const open = items.filter(x => !x.done).length, c = { all: items.length, open, done: items.length - open };
+  $("fcnt").textContent = open || "";
+  for (const k in c) $("n-" + k).textContent = c[k];
+  const list = items.filter(x => flt === "all" || (flt === "done") === x.done);
+  $("fl").innerHTML = (sb ? "" : `<div class="gl"><b>Preview mode · not connected</b></div>`) + listHtml(list);
+  $("lk").classList.toggle("on", admin);
+}
+async function load() {
+  if (sb) {
+    const { data, error } = await sb.from("feedback").select("*").order("created_at", { ascending: false });
+    if (error) { $("fl").innerHTML = `<div class="empty">Couldn’t load feedback. Please try again later.</div>`; return; }
+    items = data;
+  }
+  render();
+}
+const CD = 30000; let ct = null;
+function coolLeft() { let l = 0; try { l = +localStorage.getItem("fbT") || 0; } catch {} return Math.max(0, CD - (Date.now() - l)); }
+function cool() {
+  clearInterval(ct); const b = $("fsend");
+  const tick = () => {
+    const sec = Math.ceil(coolLeft() / 1e3);
+    if (sec > 0) { b.disabled = true; b.textContent = "Wait " + sec + "s"; }
+    else { clearInterval(ct); b.textContent = "Send"; b.disabled = $("fmsg").value.trim().length < 3; }
+  };
+  tick(); if (coolLeft() > 0) ct = setInterval(tick, 250);
+}
+const flash = t => { clearInterval(ct); $("fsend").textContent = t; setTimeout(cool, 1500); };
+
+$("tabs").onclick = e => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("vn").hidden = b.dataset.t !== "n"; $("vfb").hidden = b.dataset.t !== "f";
+  if ($("ptoggle").getAttribute("aria-expanded") === "false") $("ptoggle").click();
+  if (b.dataset.t === "f") load();
+};
+$("flt").onclick = e => {
+  const b = e.target.closest("[data-f]"); if (!b) return; flt = b.dataset.f;
+  document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-selected", x === b)); render();
+};
+$("fmsg").oninput = () => { const n = $("fmsg").value.trim().length; $("fcc").textContent = $("fmsg").value.length + "/500"; $("fsend").disabled = n < 3 || coolLeft() > 0; };
+$("cmp").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("fmsg").value.trim(), n = $("fnm").value.trim();
+  if (m.length < 3 || $("cmp").website.value) return;
+  if (coolLeft() > 0) return;
+  if (sb) { const { error } = await sb.from("feedback").insert({ name: n || null, message: m }); if (error) return flash("Try again"); }
+  else items.unshift({ id: Date.now(), owner_id: uid, name: n, message: m, done: false, created_at: new Date().toISOString() });
+  try { localStorage.setItem("fbT", Date.now()); } catch {}
+  $("fmsg").value = ""; $("fmsg").oninput(); flash("Thank you!"); flt = "all";
+  document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-selected", x.dataset.f === "all")); load();
+};
+const TRASH = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5"/></svg>`;
+const vc = (a, b) => { const p = t => t.split(/\D+/).filter(Boolean).map(Number), x = p(a), y = p(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
+const PENCIL = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>`;
+function card(x, i) {
+  const mine = isMine(x), ed = editing === x.id && mine && !x.done, id = `data-id="${x.id}"`;
+  const body = ed ? `<textarea class="ed" maxlength="500" aria-label="Edit feedback">${esc(x.message)}</textarea><div class="ea"><button class="cn" data-a="cn" ${id}>Cancel</button><button class="send" data-a="sv" ${id}>Save</button></div>` : `<p>${esc(x.message)}</p>`;
+  const acts = ed || x.done ? "" : (mine ? `<button class="rm pc" data-a="ed" ${id} aria-label="Edit feedback">${PENCIL}</button>` : "") + (admin || mine ? `<button class="rm" data-a="rm" ${id} aria-label="Delete feedback">${TRASH}</button>` : "");
+  return `<div class="fi${x.done ? " done" : ""}" style="animation-delay:${Math.min(i, 8) * .04}s">
+${admin ? `<button class="ck" data-a="ck" ${id} aria-label="${x.done ? "Mark as not completed" : "Mark as completed"}">${CHK}</button>` : `<span class="ck" role="img" aria-label="${x.done ? "Completed" : "Not completed"}">${CHK}</span>`}
+<div class="fx">${body}<div class="fm"><span>${esc(x.name || "Anonymous")} · ${ago(x.created_at)}</span>${stBadge(x)}${acts}</div></div></div>`;
+}
+function listHtml(list) {
+  if (!list.length) return `<div class="empty">${items.length ? "Nothing here yet." : "No feedback yet. Be the first to share an idea."}</div>`;
+  const op = list.filter(x => !x.done), dn = list.filter(x => x.done); let i = 0, h = "";
+  if (op.length) h += (dn.length ? `<div class="gl"><b>Open</b><span>${op.length}</span></div>` : "") + op.map(x => card(x, i++)).join("");
+  const g = {}; dn.forEach(x => (g[x.addressed_in || ""] = g[x.addressed_in || ""] || []).push(x));
+  Object.keys(g).sort((a, b) => !a ? 1 : !b ? -1 : vc(a, b)).forEach(k => {
+    h += `<div class="gl"><b>${k ? "Addressed in v" + esc(k) : "No release noted"}</b><span>${g[k].length}</span></div>` + g[k].map(x => card(x, i++)).join("");
+  });
+  return h;
+}
+async function delItem(it) {
+  const k = items.indexOf(it); items.splice(k, 1); render();
+  if (sb) { const { error } = await sb.from("feedback").delete().eq("id", it.id); if (error) { items.splice(k, 0, it); render(); } }
+}
+function stBadge(x) {
+  const t = x.done ? "Done" + (x.addressed_in ? " · v" + esc(x.addressed_in) : "") : "Open";
+  return admin && x.done ? `<button class="st" data-a="st" data-id="${x.id}" aria-label="Change release">${t}</button>` : `<span class="st">${t}</span>`;
+}
+async function saveEdit(it, t) {
+  const prev = it.message; it.message = t; render();
+  if (sb) { const { error } = await sb.from("feedback").update({ message: t }).eq("id", it.id); if (error) { it.message = prev; render(); } }
+}
+async function setDone(it, done, rel) {
+  const prev = { done: it.done, addressed_in: it.addressed_in };
+  it.done = done; it.addressed_in = done ? rel : null; render();
+  if (sb) { const { error } = await sb.from("feedback").update({ done, addressed_in: it.addressed_in }).eq("id", it.id); if (error) { Object.assign(it, prev); render(); } }
+}
+let cur = null;
+function openRel(it) { cur = it; $("rv").value = it.addressed_in || ""; $("re").textContent = ""; $("rs").classList.add("o"); setTimeout(() => $("rv").focus(), 60); }
+$("rc").onclick = () => $("rs").classList.remove("o");
+$("rf").onsubmit = e => {
+  e.preventDefault();
+  const v = $("rv").value.trim().replace(/^v/i, "");
+  if (!/^\d[\w.\-]*$/.test(v)) { $("re").textContent = "Enter a version like 1.6.0."; return; }
+  $("rs").classList.remove("o"); setDone(cur, true, v);
+};
+$("fl").onclick = e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const it = items.find(x => x.id == b.dataset.id); if (!it) return;
+  const a = b.dataset.a;
+  if (a === "rm") {
+    if (it.done || !(admin || isMine(it))) return;
+    if (!b.classList.contains("arm")) { b.classList.add("arm"); b.textContent = "Delete?"; setTimeout(() => { if (b.isConnected) { b.classList.remove("arm"); b.innerHTML = TRASH; } }, 3000); return; }
+    delItem(it);
+  } else if (a === "ed") {
+    if (it.done || !isMine(it)) return;
+    editing = it.id; render(); const t = document.querySelector("textarea.ed"); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  } else if (a === "cn") { editing = null; render(); }
+  else if (a === "sv") {
+    const t = document.querySelector("textarea.ed").value.trim(); if (t.length < 3 || !isMine(it) || it.done) return;
+    editing = null; saveEdit(it, t);
+  } else if (!admin) return;
+  else if (a === "st" || (a === "ck" && !it.done)) openRel(it);
+  else if (a === "ck") setDone(it, false, null);
+};
+if (sb) {
+  $("lk").hidden = false;
+  const apply = s => { uid = s ? s.user.id : null; admin = !!s && !s.user.is_anonymous; render(); };
+  sb.auth.onAuthStateChange((_, s) => {
+    if (s) apply(s);
+    else setTimeout(() => sb.auth.signInAnonymously().then(r => { if (r.error) apply(null); }), 0);
+  });
+  $("lk").onclick = async () => {
+    if (!admin) { $("sheet").classList.add("o"); $("em").focus(); return; }
+    admin = false; uid = null; render();
+    try { await sb.auth.signOut({ scope: "local" }); } catch {}
+  };
+  $("lc").onclick = () => { $("sheet").classList.remove("o"); $("le").textContent = ""; };
+  $("lf").onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithPassword({ email: toEmail($("em").value.trim()), password: $("pw").value });
+    if (error) $("le").textContent = "Wrong username or password."; else { $("pw").value = ""; $("lc").click(); }
+  };
+}
+cool();
+load();
 </script>
 </body>
 </html>
