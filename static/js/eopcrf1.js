@@ -454,11 +454,10 @@
     const expected = PART_EXPECTED_TOTAL[p.key];
     const stats = partStats(p.key, kras);
 
-    // --- Part tabs: name + progress bar (weights are shown in the header below)
+    // --- Part tabs; the header joined below them has the progress and weights
     let html =
       '<div class="eopcrf1-nv-top"><div class="eopcrf1-nv-tabs" role="tablist">';
     PARTS.forEach((pt) => {
-      const st = partStats(pt.key, kras);
       const has = kras.some((k) => k.part === pt.key);
       const total = partTotals(pt.key).weight;
       const off =
@@ -473,15 +472,14 @@
       html += `
         <button type="button" role="tab" aria-selected="${on}" class="eopcrf1-nv-tab${on ? " is-on" : ""}" data-action="select-part" data-part="${pt.key}" title="${escapeHtml(pt.full)}">
           <b>${pt.label}</b>
-          <small>${PART_SHORT[pt.key]}</small>
-          <span class="eopcrf1-nv-bar${st.n && st.done === st.n ? " is-done" : ""}"><i style="width:${st.n ? (st.done / st.n) * 100 : 0}%"></i></span>${
+          <small>${PART_SHORT[pt.key]}</small>${
             off
               ? '<span class="eopcrf1-nv-tabdot" role="img" aria-label="Weights do not add up"></span>'
               : ""
           }
         </button>`;
     });
-    html += "</div></div>";
+    html += "</div>";
 
     // --- Part header: full name, progress / KRA count, weight chip or Add KRA
     const word = p.key === "c" ? "Areas" : "KRAs";
@@ -499,7 +497,7 @@
         : partKras.length
           ? `<span class="eopcrf1-wchip ${msg ? "is-warn" : "is-ok"}">Weights ${fmtWeight(partTotal)}/${expected}%</span>`
           : "";
-    html += `<div class="eopcrf1-nv-head"><div class="eopcrf1-nv-sub">${escapeHtml(p.full)}</div><div class="eopcrf1-nv-headrow"><b>${headLeft}</b>${headRight}</div></div>`;
+    html += `<div class="eopcrf1-nv-head"><div class="eopcrf1-nv-sub">${escapeHtml(p.full)}</div><div class="eopcrf1-nv-headrow"><b>${headLeft}</b>${headRight}</div><span class="eopcrf1-nv-bar${stats.n && stats.done === stats.n ? " is-done" : ""}" aria-hidden="true"><i style="width:${stats.n ? (stats.done / stats.n) * 100 : 0}%"></i></span></div></div>`;
     if (msg)
       html += `<div class="eopcrf1-wmsg" role="status">${ICON_INFO}<span><b>Weights ${fmtWeight(partTotal)}/${expected}%.</b> ${escapeHtml(msg)}</span></div>`;
 

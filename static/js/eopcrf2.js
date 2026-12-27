@@ -392,19 +392,17 @@
     let html =
       '<div class="eopcrf2-nv-top"><div class="eopcrf2-nv-tabs" role="tablist">';
     DATA.forEach((s) => {
-      const st = partStats(s);
       const m = PART_SHORT[s.key];
       const on = s.key === view.part;
       html += `
         <button type="button" role="tab" aria-selected="${on}" class="eopcrf2-nv-tab${on ? " is-on" : ""}" data-action="select-part" data-part="${s.key}" title="${escapeAttr(m.label + " \u00b7 " + m.name)}">
           <b>${escapeHtml(m.label)}</b>
           <small>${TAB_SHORT[s.key]}</small>
-          <span class="eopcrf2-nv-bar${st.total && st.rated === st.total ? " is-done" : ""}"><i style="width:${st.total ? (st.rated / st.total) * 100 : 0}%"></i></span>
         </button>`;
     });
-    html += "</div></div>";
+    html += "</div>";
 
-    html += `<div class="eopcrf2-nv-head"><div class="eopcrf2-nv-sub">${escapeHtml(meta.name)}</div><div class="eopcrf2-nv-headrow"><b>${stats.done} of ${stats.n} competencies done</b></div></div>`;
+    html += `<div class="eopcrf2-nv-head"><div class="eopcrf2-nv-sub">${escapeHtml(meta.name)}</div><div class="eopcrf2-nv-headrow"><b>${stats.done} of ${stats.n} competencies done</b></div><span class="eopcrf2-nv-bar${stats.total && stats.rated === stats.total ? " is-done" : ""}" aria-hidden="true"><i style="width:${stats.total ? (stats.rated / stats.total) * 100 : 0}%"></i></span></div></div>`;
 
     html += '<div class="eopcrf2-nv-kras">';
     ORDER.filter((o) => o.section === section).forEach((o) => {
@@ -519,8 +517,10 @@
     if (action === "select-sub") {
       selectSub(btn.dataset.sub, false);
     } else if (action === "select-part") {
-      view.part = btn.dataset.part;
-      renderList();
+      // Open the Part's first competency so the editor matches the tab.
+      const first = ORDER.find((o) => o.section.key === btn.dataset.part);
+      if (first && btn.dataset.part !== view.part)
+        selectSub(first.sub.key, false);
     } else if (action === "goto-crit") {
       // Jump to that indicator in the editor.
       const row =

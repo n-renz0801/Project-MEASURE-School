@@ -573,18 +573,16 @@
     let html =
       '<div class="eopcrf4-nv-top"><div class="eopcrf4-nv-tabs" role="tablist">';
     ["A", "B"].forEach((pt) => {
-      const st = partStats(pt);
       const on = pt === part;
       html += `
         <button type="button" role="tab" aria-selected="${on}" class="eopcrf4-nv-tab${on ? " is-on" : ""}" data-action="select-part" data-part="${pt}" title="${escapeHtml(PART_NAMES[pt])}">
           <b>${PART_TITLES[pt]}</b>
           <small>${PART_TAB[pt]}</small>
-          <span class="eopcrf4-nv-bar${st.cols && st.filled === st.cols ? " is-done" : ""}"><i style="width:${st.cols ? (st.filled / st.cols) * 100 : 0}%"></i></span>
         </button>`;
     });
-    html += "</div></div>";
+    html += "</div>";
 
-    html += `<div class="eopcrf4-nv-head"><div class="eopcrf4-nv-sub">${PART_FULL[part]}</div><div class="eopcrf4-nv-headrow"><b>${stats.done} of ${stats.n} rows done</b></div></div>`;
+    html += `<div class="eopcrf4-nv-head"><div class="eopcrf4-nv-sub">${PART_FULL[part]}</div><div class="eopcrf4-nv-headrow"><b>${stats.done} of ${stats.n} rows done</b></div><span class="eopcrf4-nv-bar${stats.cols && stats.filled === stats.cols ? " is-done" : ""}" aria-hidden="true"><i style="width:${stats.cols ? (stats.filled / stats.cols) * 100 : 0}%"></i></span></div></div>`;
 
     html += '<div class="eopcrf4-nv-kras">';
     PARTS[part].positions.forEach((position) => {
@@ -1028,8 +1026,10 @@
     if (!btn) return;
     const action = btn.dataset.action;
     if (action === "select-part") {
-      view.part = btn.dataset.part;
-      renderList();
+      // Open the Part's first row so the editor matches the tab.
+      const part = btn.dataset.part;
+      if (part !== view.part)
+        select({ kind: "row", part, position: PARTS[part].positions[0] });
     } else if (action === "select-row") {
       if (btn.dataset.kind === "feedback") {
         select({ kind: "feedback", part: btn.dataset.part });
