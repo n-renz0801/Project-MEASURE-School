@@ -395,7 +395,7 @@
     const has = !!text.trim();
     const snippet = !isOpen && has ? remarksSnippet(text) : "";
     return `
-      <i class="ti ${has ? "ti-message-circle-filled" : "ti-message-plus"} sbm-remarks-icon" aria-hidden="true"></i>
+      <i class="ti ${has ? "ti-message-dots" : "ti-message-plus"} sbm-remarks-icon" aria-hidden="true"></i>
       <span class="sbm-remarks-toggle-text">${has || isOpen ? "Remarks" : "Add remarks"}</span>
       <span class="sbm-remarks-snippet"${snippet ? "" : " hidden"}>${escapeHtml(snippet)}</span>
       <span class="sbm-remarks-act">${isOpen ? "Close" : has ? "Edit" : ""}</span>`;
