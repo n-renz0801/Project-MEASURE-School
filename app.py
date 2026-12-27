@@ -4,7 +4,7 @@ import re
 import sys
 from datetime import datetime
 from urllib.parse import urlsplit
-from flask import Flask, render_template, abort, request, jsonify
+from flask import Flask, make_response, render_template, abort, request, jsonify
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
@@ -80,6 +80,16 @@ os.makedirs(INSTANCE_DIR, exist_ok=True)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(INSTANCE_DIR, "eopcrf_sh.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+
+def _static_max_age(filename):
+    """Bundled fonts and icons (static/vendor) never change, so browsers may
+    keep them; rename the file when updating one. Everything else keeps
+    Flask's default (checked for changes on every load)."""
+    return 31536000 if filename and filename.startswith("vendor/") else None
+
+
+app.get_send_file_max_age = _static_max_age
 
 db.init_app(app)
 
@@ -469,15 +479,25 @@ def home():
 @app.route("/dashboard")
 def dashboard():
     """Current-year overview: one section each for EOPCRF 1, EOPCRF 2, SBM
-    and AIP. The page is static markup; static/js/dashboard.js fetches the
-    existing /irc/eopcrf1/data, /irc/eopcrf2/data and /sbm/data endpoints
-    (AIP shows placeholder figures for now)."""
-    return render_template(
+    and AIP. The figures are embedded in the page as JSON (same shape as the
+    four /data endpoints), so static/js/dashboard.js can draw everything at
+    once instead of fetching it after the page has loaded."""
+    data = {
+        "eopcrf1": get_eopcrf1_data()[0].get_json(),
+        "eopcrf2": get_eopcrf2_data()[0].get_json(),
+        "sbm": get_sbm_data()[0].get_json(),
+        "aip": aip_data()[0].get_json(),
+    }
+    response = make_response(render_template(
         "tabs/dashboard.html",
         tabs=TABS,
         active_tab=DASHBOARD_TAB,
-        year=_current_year(),
-    )
+        year=data["eopcrf1"]["year"],
+        data=data,
+    ))
+    # Never reuse an old copy: the figures change as reports are filled in.
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.route("/api/preparer", methods=["GET"])

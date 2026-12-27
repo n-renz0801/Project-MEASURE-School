@@ -5,9 +5,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Project-MEASURE-School{% endblock %}</title>
+    <!-- Fonts and icons, bundled in static/vendor so the app works offline -->
+    <link
+      rel="preload"
+      href="{{ url_for('static', filename='vendor/poppins-400-latin.woff2') }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="{{ url_for('static', filename='vendor/poppins-600-latin.woff2') }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="{{ url_for('static', filename='vendor/poppins-700-latin.woff2') }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="{{ url_for('static', filename='vendor/tabler-icons.woff2') }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.46.0/tabler-icons.min.css"
+      href="{{ url_for('static', filename='vendor/poppins.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='vendor/tabler-icons.min.css') }}"
     />
     <!-- Base styles (header, navbar, layout) -->
     <link

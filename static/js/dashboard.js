@@ -1,7 +1,6 @@
 /* Dashboard: one dedicated section each for EOPCRF 1, EOPCRF 2, SBM and AIP.
-   Reads the same endpoints the report pages use (no new backend route):
-     /irc/eopcrf1/data, /irc/eopcrf2/data, /sbm/data  (current year only)
-   AIP reads /aip/data (not per year).
+   The figures come embedded in the page (#db-data, filled by dashboard() in
+   app.py) in the same shape as the /data endpoints the report pages use.
    SBM / EOPCRF 2 form wording (indicators, competencies) is generated from
    sbm.js and eopcrf2.js so highest/lowest indicators can be named. */
 (function () {
@@ -32,7 +31,6 @@
       b.addEventListener("click", () => setDesign(b.dataset.design)),
     );
   })();
-  const YEAR = root.dataset.year;
   const URLS = {
     eopcrf1: root.dataset.urlEopcrf1,
     eopcrf2: root.dataset.urlEopcrf2,
@@ -361,10 +359,6 @@
     s.length > n ? s.slice(0, n - 1) + "…" : s
   );
   const noParen = (s) => String(s || "").replace(/\s*\(.*\)\s*$/, "");
-  const getJson = (url) =>
-    fetch(url)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
   const peso = (n) => "₱" + Math.round(n).toLocaleString("en-PH");
 
   function extremes(items) {
@@ -459,13 +453,31 @@
   }
   /* Count-up: <data data-to="3.71" data-from="1" data-dec="2"> elements count
      from data-from (default 0) to data-to, in step with the SBM pin (same delay,
-     duration and ease-out). Plays on load and every time a section is expanded.
+     duration and ease-out). Plays when first scrolled into view and every time
+     a section is expanded.
      The final text is already in the markup, so nothing depends on this script
      finishing; with reduced motion the number is simply left as it is. */
-  const COUNT_DELAY = 400,
-    COUNT_MS = 850;
+  const COUNT_DELAY = 100,
+    COUNT_MS = 500;
+  /* The widest digit of a font, measured on a canvas (never touches the page
+     layout) and remembered per font. */
+  const wideDigit = (() => {
+    const ctx = document.createElement("canvas").getContext("2d");
+    const seen = {};
+    return (el) => {
+      const cs = getComputedStyle(el);
+      const font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      if (!seen[font]) {
+        ctx.font = font;
+        const w = (d) => ctx.measureText(d).width;
+        seen[font] = [..."0123456789"].reduce((a, b) => (w(b) > w(a) ? b : a));
+      }
+      return seen[font];
+    };
+  })();
   function countUp(scope) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const items = [];
     scope.querySelectorAll("data[data-to]").forEach((el) => {
       cancelAnimationFrame(el._raf);
       const to = +el.dataset.to,
@@ -473,32 +485,79 @@
         dec = +(el.dataset.dec || 0),
         fmt = (v) => v.toFixed(dec);
       el.textContent = fmt(to);
-      if (calm || from === to) return;
-      /* Keep the width fixed while the digits change: reserve the width of the
-         widest possible reading (every digit as the widest digit of this font).
-         Otherwise the number's width changes the width of the column it sits
-         in and the text next to it re-wraps while counting. */
+      if (!calm && from !== to) items.push({ el, to, from, fmt });
+    });
+    /* Keep the width fixed while the digits change: reserve the width of the
+       widest possible reading (every digit as the widest digit of this font).
+       Otherwise the number's width changes the width of the column it sits
+       in and the text next to it re-wraps while counting.
+       All writes, then all reads, then all writes: the page is laid out once,
+       not once per number (which used to freeze it for a moment). */
+    items.forEach((x) => (x.wide = wideDigit(x.el)));
+    items.forEach(({ el, to, fmt, wide }) => {
       el.style.minWidth = "";
-      let wide = "0",
-        wideW = 0;
-      for (let d = 0; d < 10; d++) {
-        el.textContent = String(d);
-        if (el.offsetWidth > wideW) {
-          wideW = el.offsetWidth;
-          wide = String(d);
-        }
-      }
       el.textContent = fmt(to).replace(/\d/g, wide);
-      el.style.minWidth = el.getBoundingClientRect().width + "px";
+    });
+    items.forEach((x) => (x.w = x.el.getBoundingClientRect().width));
+    items.forEach(({ el, to, from, fmt, w }) => {
+      el.style.minWidth = w + "px";
       el.textContent = fmt(from);
-      const t0 = performance.now() + COUNT_DELAY;
+      let t0 = 0;
       const tick = (now) => {
         const t = Math.min(1, Math.max(0, (now - t0) / COUNT_MS));
         const e = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); // ~ cubic-bezier(.16,1,.3,1)
         el.textContent = fmt(from + (to - from) * e);
         if (t < 1) el._raf = requestAnimationFrame(tick);
       };
-      el._raf = requestAnimationFrame(tick);
+      el._count = () => {
+        el._count = null;
+        t0 = performance.now() + COUNT_DELAY;
+        el._raf = requestAnimationFrame(tick);
+      };
+      if (!el.closest(".db-wait")) el._count(); // else reveal() starts it
+    });
+  }
+  /* Entrances wait until they can be seen. Each header, row and card is a unit:
+     arm() holds its animations on their first frame (.db-wait in the CSS) and
+     its numbers on their start value; reveal() lets them play once a quarter of
+     the unit has scrolled into view. Units that appear together follow one
+     another 35ms apart. */
+  const UNITS = ".db-sec__head, .db-kra, .db-sbm-card, .db-aip-card";
+  const reveal = (unit, i) => {
+    const delay = Math.min(i, 8) * 35 + "ms";
+    unit.style.setProperty("--kr", delay);
+    unit.querySelectorAll(".db-sbm-dist").forEach((c) => {
+      c._t0 = performance.now();
+      c.style.setProperty("--r", delay);
+      c.style.setProperty("--t0", "0ms");
+    });
+    unit.classList.remove("db-wait");
+    unit.querySelectorAll("data[data-to]").forEach((d) => {
+      if (d._count) d._count();
+    });
+  };
+  const watcher =
+    typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(
+          (entries) =>
+            entries
+              .filter((e) => e.isIntersecting && e.intersectionRatio >= 0.25)
+              .forEach((e, i) => {
+                watcher.unobserve(e.target);
+                reveal(e.target, i);
+              }),
+          { threshold: 0.25 },
+        )
+      : null;
+  function arm(scope) {
+    if (
+      !watcher ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    scope.querySelectorAll(UNITS).forEach((u) => {
+      u.classList.add("db-wait");
+      watcher.observe(u);
     });
   }
   /* Smooth, subtle expand/collapse: height + padding + a light fade. A quick
@@ -519,6 +578,7 @@
     const h0 = body.hidden ? 0 : body.getBoundingClientRect().height;
     const o0 = body.hidden ? 0 : parseFloat(getComputedStyle(body).opacity);
     if (body._anim) body._anim.cancel();
+    if (on && body.hidden) arm(body);
     body.hidden = false;
     if (on) countUp(sec);
     const cs = getComputedStyle(body);
@@ -649,12 +709,12 @@
     };
     let cur = "a";
     const { body, val } = shell(sec, {
-      title: "EOPCRF 1",
+      title: "RPMS 1",
       sub: "Key Result Areas and objectives, Part I",
       icon: "ti-clipboard-check",
       href: URLS.eopcrf1,
     });
-    body.innerHTML = `<div class="db-parts" role="group" aria-label="EOPCRF 1 part">${PARTS.map(
+    body.innerHTML = `<div class="db-parts" role="group" aria-label="RPMS 1 part">${PARTS.map(
       (p) =>
         `<button type="button" class="db-part" data-part="${p.k}" aria-pressed="${p.k === cur}"><span class="db-part__ico"><i class="ti ${p.icon}" aria-hidden="true"></i></span><span class="db-part__l"><b>Part ${p.pill}</b><span title="${esc(p.name)}">${esc(p.name)}</span></span><span class="db-part__r"><em>${f2(partAvg(p.k))}</em><small>${countText(p.k)}</small></span></button>`,
     ).join("")}</div>
@@ -694,7 +754,7 @@
           .map(({ s, i }, r) => {
             const band = bandOf(s.v);
             return `
-        <article class="db-kra${i === hiIdx ? " db-kra--hi" : i === loIdx ? " db-kra--lo" : ""}" style="--kr:${Math.min(r, 8) * 80}ms" aria-label="${esc(s.name)}">
+        <article class="db-kra${i === hiIdx ? " db-kra--hi" : i === loIdx ? " db-kra--lo" : ""}" style="--kr:${Math.min(r, 8) * 35}ms" aria-label="${esc(s.name)}">
           <span class="db-rank" title="KRA ${r + 1} of ${ranked.length}">${r + 1}</span>
           <div class="db-kra__id"><h4>${esc(s.name)}</h4>${badge(i)}</div>
           ${objBlock(s)}
@@ -722,6 +782,7 @@
         inner.style.overflow = "";
       }
       render();
+      if (!first) arm(inner); // the first draw is armed at boot
       first = false;
       if (!animate) return;
       const h1 = inner.offsetHeight;
@@ -812,7 +873,7 @@
         return;
       }
       hit.forEach((x, k) => {
-        dots += `<g class="db-dots__pt" style="--d:${seq++ * 70}ms"><circle data-r="${r}" data-n="${x.n}" data-t="${esc(x.t)}" tabindex="0" role="button" aria-label="Indicator ${x.n}, rated ${r}" cx="${X(r)}" cy="${40 - k * 9}" r="4.2"/></g>`;
+        dots += `<g class="db-dots__pt" style="--d:${seq++ * 30}ms"><circle data-r="${r}" data-n="${x.n}" data-t="${esc(x.t)}" tabindex="0" role="button" aria-label="Indicator ${x.n}, rated ${r}" cx="${X(r)}" cy="${40 - k * 9}" r="4.2"/></g>`;
       });
     });
     const summary = [5, 4, 3, 2, 1]
@@ -845,7 +906,7 @@
     );
     const rated = subs.filter((s) => s.v != null);
     const { body, val } = shell(sec, {
-      title: "EOPCRF 2",
+      title: "RPMS 2",
       sub: "Leadership and Core Behavioural Competencies",
       icon: "ti-award",
       href: URLS.eopcrf2,
@@ -879,7 +940,7 @@
         }
         const b = bandOf(s.v).b;
         return `${divider}
-        <article class="db-kra${i === hiIdx ? " db-kra--hi" : i === loIdx ? " db-kra--lo" : ""}" style="--kr:${Math.min(i, 8) * 80}ms" aria-label="${esc(s.title)}">
+        <article class="db-kra${i === hiIdx ? " db-kra--hi" : i === loIdx ? " db-kra--lo" : ""}" style="--kr:${Math.min(i, 8) * 35}ms" aria-label="${esc(s.title)}">
           <span class="db-rank" title="Competency ${i + 1} of ${rated.length}">${i + 1}</span>
           <div class="db-kra__id"><h4>${esc(s.title)}</h4>${badge(i)}</div>
           ${e2IndicatorBlock(s)}
@@ -1004,7 +1065,7 @@
       .filter(Boolean)
       .map(
         ({ p, q }, i) =>
-          `<circle class="db-rad__dot" style="--d:${i * 60}ms;fill:var(--d${DEG.indexOf(sbmDeg(p.v)) + 1})" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5.5"><title>${esc(p.short)} ${f2(p.v)}</title></circle>`,
+          `<circle class="db-rad__dot" style="--d:${i * 30}ms;fill:var(--d${DEG.indexOf(sbmDeg(p.v)) + 1})" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5.5"><title>${esc(p.short)} ${f2(p.v)}</title></circle>`,
       )
       .join("");
     /* Ring ticks (numbers only): the cut-off values sit on their rings,
@@ -1060,7 +1121,7 @@
   let sbmPr = [],
     sbmLo = 0,
     sbmHi = 0;
-  const SBM_ENTER_MS = 1700; // longest tile entrance: row delay + stagger + tile
+  const SBM_ENTER_MS = 900; // longest tile entrance: row delay + stagger + tile
 
   function sbmPlot(el) {
     const p = sbmPr[+el.dataset.i],
@@ -1072,18 +1133,17 @@
     }
     if (el.querySelector(".is-on"))
       root.dispatchEvent(new Event("db-tip-hide"));
-    /* Entrance: the tiles grow out of the axis when the cell first becomes
-       visible (page load, or the section being expanded), like the EOPCRF 2
-       dots. A resize redraws the cell, so a redraw inside the entrance window
+    /* Entrance: the tiles grow out of the axis when their row is revealed (see
+       arm), like the EOPCRF 2 dots. A resize redraws the cell, so a redraw inside the entrance window
        carries on from where the animation had got to (negative delay) and one
        after it draws the tiles at rest. */
     const now = performance.now();
-    if (!el._seen) {
+    if (!el._seen || el.closest(".db-wait")) {
       el._seen = true;
       el._t0 = now;
     }
     const gone = now - el._t0;
-    el.style.setProperty("--r", +el.dataset.i * 80 + "ms");
+    el.style.setProperty("--r", +el.dataset.i * 35 + "ms");
     el.style.setProperty("--t0", Math.round(gone) + "ms");
     el.classList.toggle("is-enter", gone < SBM_ENTER_MS);
     if (!p.answered) {
@@ -1135,7 +1195,7 @@
         .filter((it) => it.v === DEG[i].score)
         .map(
           (it, k) =>
-            `<i class="${DEG[i].cls}" style="width:${tw.toFixed(2)}px;--d:${(inn + (side === "L" ? n - 1 - k : k)) * 26}ms" data-n="${it.n}" data-d="${DEG[i].label}" data-t="${esc(it.t)}" tabindex="0" role="button" aria-label="Indicator ${it.n}, ${DEG[i].label}"></i>`,
+            `<i class="${DEG[i].cls}" style="width:${tw.toFixed(2)}px;--d:${(inn + (side === "L" ? n - 1 - k : k)) * 12}ms" data-n="${it.n}" data-d="${DEG[i].label}" data-t="${esc(it.t)}" tabindex="0" role="button" aria-label="Indicator ${it.n}, ${DEG[i].label}"></i>`,
         )
         .join("");
       h += `<div class="db-pl__g db-pl__g--${side}" style="left:${left}px;width:${w}px;gap:${GAP}px">${tiles}</div>`;
@@ -1284,7 +1344,6 @@
         <div class="db-kras__head" aria-hidden="true"><span>#</span><span>Principle</span><span>Highest and lowest indicator</span><span>Indicators per degree<small class="db-kras__note"> · 1 tile = 1 indicator</small></span><span>Average</span></div>${rows}
       </div>`;
     sbmPlots(body);
-    countUp(sec);
   }
 
   /* ── AIP ─────────────────────────────────────────────────────────────────
@@ -1486,7 +1545,6 @@
         [pesoK(allotted), "total allotted"],
       ],
     );
-    countUp(sec);
   }
 
   /* Dot plot popup: click a dot (or press Enter/Space on a focused one) to show
@@ -1552,15 +1610,13 @@
 
   /* ── boot ────────────────────────────────────────────────────────────── */
   const sec = (id) => document.getElementById(id);
-  Promise.all([
-    getJson(`/irc/eopcrf1/data?year=${YEAR}`),
-    getJson(`/irc/eopcrf2/data?year=${YEAR}`),
-    getJson(`/sbm/data?year=${YEAR}`),
-    getJson("/aip/data"),
-  ]).then(([e1, e2, sbm, aip]) => {
-    renderE1(sec("eopcrf1"), e1);
-    renderE2(sec("eopcrf2"), e2);
-    renderSbm(sec("sbm"), sbm);
-    renderAip(sec("aip"), aip);
-  });
+  /* The figures are embedded in the page (see dashboard() in app.py), so the
+     sections are drawn right away, with no extra requests to wait for. */
+  const DATA = JSON.parse(document.getElementById("db-data").textContent);
+  renderE1(sec("eopcrf1"), DATA.eopcrf1);
+  renderE2(sec("eopcrf2"), DATA.eopcrf2);
+  renderSbm(sec("sbm"), DATA.sbm);
+  renderAip(sec("aip"), DATA.aip);
+  arm(root);
+  countUp(root);
 })();

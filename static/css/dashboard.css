@@ -66,6 +66,15 @@
   overflow: hidden;
   margin-bottom: 1.1rem;
 }
+/* While the data loads, sections with no content yet would show only their
+   borders (a thin line each), so they stay hidden until they are filled. */
+.db-sec:empty {
+  display: none;
+}
+.db-sec > .db-msg {
+  margin: 0;
+  padding: 0.95rem 1.5rem;
+}
 .db-sec--e1 {
   --c: #1e3a8a;
   --c-soft: #e9eef9;
@@ -389,7 +398,7 @@
   bottom: 0;
   border-radius: inherit;
   transform-origin: left;
-  animation: db-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: db-grow 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes db-grow {
   from {
@@ -677,7 +686,7 @@
   border-radius: 6px;
   background: var(--c);
   transform-origin: left;
-  animation: db-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: db-grow 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .db-meter span,
@@ -1056,7 +1065,7 @@
     color-mix(in srgb, var(--c) var(--m), var(--white))
   );
   transform-origin: left;
-  animation: db-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: db-grow 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .db-q b {
   font-weight: 600;
@@ -1217,7 +1226,7 @@
 .db-dots__pt {
   transform-box: fill-box;
   transform-origin: center;
-  animation: db-dot-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: db-dot-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0ms);
 }
 @keyframes db-dot-in {
@@ -1848,7 +1857,7 @@
 
 /* ═══════════════════════════════════════════════════════════════════════════
    SBM body: entrance, replayed every time the section is expanded (as the
-   EOPCRF 1 bars and EOPCRF 2 dots do). One sequence, about 1 second:
+   EOPCRF 1 bars and EOPCRF 2 dots do). One quick sequence, about half a second:
    1. the degree scale and the proportional bar are drawn left to right,
    2. the score pin travels from 1.00 to where the school actually lands (the
       one authored moment),
@@ -1863,7 +1872,7 @@
   initial-value: 0%;
 }
 .db-sbm-scale__wrap {
-  animation: db-sbm-pin 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+  animation: db-sbm-pin 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
 }
 @keyframes db-sbm-pin {
   from {
@@ -1872,10 +1881,10 @@
 }
 .db-sbm-scale__bubble,
 .db-sbm-scale__bar u {
-  animation: db-sbm-fade 0.25s ease-out 0.3s backwards;
+  animation: db-sbm-fade 0.2s ease-out 0.1s backwards;
 }
 .db-sbm-scale__bar {
-  animation: db-sbm-wipe 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: db-sbm-wipe 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 @keyframes db-sbm-wipe {
   from {
@@ -1888,7 +1897,7 @@
   }
 }
 .db-sbm-seg {
-  animation: db-sbm-seg 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+  animation: db-sbm-seg 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards;
 }
 @keyframes db-sbm-seg {
   from {
@@ -1908,7 +1917,7 @@
 .db-rad__shape {
   transform-box: view-box;
   transform-origin: 200px 135px; /* = cx, cy in sbmRadar() */
-  animation: db-sbm-bloom 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+  animation: db-sbm-bloom 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 @keyframes db-sbm-bloom {
   from {
@@ -1919,8 +1928,8 @@
 .db-rad__dot {
   transform-box: fill-box;
   transform-origin: center;
-  animation: db-sbm-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: calc(0.4s + var(--d, 0ms));
+  animation: db-sbm-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(0.15s + var(--d, 0ms));
 }
 @keyframes db-sbm-pop {
   from {
@@ -1931,12 +1940,12 @@
 
 /* indicator tiles: the axis is drawn first, then each tile grows out of it
    (from its own axis-side edge), nearest first, so the low side and the high
-   side open outward together. Rows follow one another 60ms apart. The cell is
+   side open outward together. Rows follow one another 35ms apart. The cell is
    redrawn by JS (sbmPlot), which sets --r (row), --d (tile) and --t0 (time
    already elapsed) and adds .is-enter only while the entrance is running. */
 .db-sbm-dist.is-enter .db-pl__ax {
-  animation: db-sbm-axis 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: calc(var(--r, 0ms) + 200ms - var(--t0, 0ms));
+  animation: db-sbm-axis 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--r, 0ms) + 80ms - var(--t0, 0ms));
 }
 @keyframes db-sbm-axis {
   from {
@@ -1947,8 +1956,8 @@
   }
 }
 .db-sbm-dist.is-enter .db-pl__g i {
-  animation: db-sbm-tile 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: calc(var(--r, 0ms) + 300ms + var(--d, 0ms) - var(--t0, 0ms));
+  animation: db-sbm-tile 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--r, 0ms) + 120ms + var(--d, 0ms) - var(--t0, 0ms));
 }
 .db-sbm-dist.is-enter .db-pl__g--L i {
   transform-origin: right center;
@@ -1964,8 +1973,8 @@
 }
 .db-sbm-dist.is-enter .db-pl__br,
 .db-sbm-dist.is-enter .db-pl__lb {
-  animation: db-sbm-fade 0.3s ease-out backwards;
-  animation-delay: calc(var(--r, 0ms) + 500ms - var(--t0, 0ms));
+  animation: db-sbm-fade 0.2s ease-out backwards;
+  animation-delay: calc(var(--r, 0ms) + 250ms - var(--t0, 0ms));
 }
 
 /* reduced motion: no entrance at all, same as the other sections */
@@ -1993,7 +2002,7 @@
 }
 
 /* Ranked rows (EOPCRF 1, EOPCRF 2 and SBM): each row rises into place, one
-   after another (80ms apart, capped after the 8th row), so a row has landed
+   after another (35ms apart, capped after the 8th row), so a row has landed
    by the time its tiles or dots appear. --kr is set per row (inline for
    EOPCRF 1 and 2, below for the 6 SBM rows). Replays on every expand, and on
    EOPCRF 1 whenever another part is picked. */
@@ -2001,31 +2010,31 @@
   --kr: 0ms;
 }
 .db-kras--sbm > .db-kra:nth-child(3) {
-  --kr: 80ms;
+  --kr: 35ms;
 }
 .db-kras--sbm > .db-kra:nth-child(4) {
-  --kr: 160ms;
+  --kr: 70ms;
 }
 .db-kras--sbm > .db-kra:nth-child(5) {
-  --kr: 240ms;
+  --kr: 105ms;
 }
 .db-kras--sbm > .db-kra:nth-child(6) {
-  --kr: 320ms;
+  --kr: 140ms;
 }
 .db-kras--sbm > .db-kra:nth-child(7) {
-  --kr: 400ms;
+  --kr: 175ms;
 }
 .db-kras--sbm > .db-kra:nth-child(8) {
-  --kr: 480ms;
+  --kr: 210ms;
 }
 .db-kras > .db-kra {
-  animation: db-sbm-row 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--kr, 0ms) + 80ms);
+  animation: db-sbm-row 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--kr, 0ms);
 }
 @keyframes db-sbm-row {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(12px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2117,7 +2126,7 @@
   opacity: 0.35; /* the pale unclassified part fades too */
 }
 .db-aip-arc {
-  animation: db-aip-draw 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  animation: db-aip-draw 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes db-aip-draw {
   from {
@@ -2217,5 +2226,18 @@
   .db-aip-seg,
   .db-aip-row {
     transition: none;
+  }
+}
+
+/* Entrances wait for their row, card or header to be scrolled into view: held
+   on their first frame until reveal() in dashboard.js removes .db-wait. */
+.db-wait,
+.db-wait * {
+  animation-play-state: paused !important;
+}
+/* On paper everything is shown in its final state, scrolled to or not. */
+@media print {
+  .db * {
+    animation: none !important;
   }
 }
