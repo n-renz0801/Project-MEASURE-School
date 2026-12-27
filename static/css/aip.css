@@ -478,7 +478,7 @@
 }
 .aip-mov-btn--primary:disabled {
   opacity: 0.45;
-  cursor: not-allowed;
+  cursor: default;
   filter: none;
 }
 .aip-mov-btn--danger {
@@ -1277,7 +1277,7 @@ a.aip-mov-tile:hover {
   border-style: dashed;
 }
 .aip-money-input:disabled {
-  cursor: not-allowed;
+  cursor: default;
 }
 .aip-money-cur {
   display: grid;

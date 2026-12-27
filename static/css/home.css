@@ -270,12 +270,9 @@
   transition: transform 0.15s ease;
 }
 
-/* Hand cursor: the whole card (and every child, in case a global rule sets
-   another cursor on text) for the clickable cards. */
+/* Hand cursor over the whole clickable card (children inherit it). */
 .hm-card--link,
-.hm-card--link *,
 .hm-band,
-.hm-band *,
 .hm-part {
   cursor: pointer;
 }
